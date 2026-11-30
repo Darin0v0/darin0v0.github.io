@@ -5,12 +5,18 @@
   const GITHUB_USER = 'Darin0v0';
   const GITHUB_REPO = 'Darin0v0.github.io';
   const PROJECTS_PATH = 'projects';
-  const VIDEO_ID = 'cReuQk0pJbI';
+  const VIDEO_ID = '3noKRmGAj3w'; // Forest306 — Flowers
   const MAX_TERMINAL_LINES = 10;
   const CACHE_TTL = 6 * 60 * 60 * 1000;
   const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
-  const THEME_ALIASES = { lain: 'lain', matrix: 'matrix', sys: 'matrix', blood: 'blood', '0x00': 'blood' };
-  const THEME_COLORS = { lain: '#020000', matrix: '#000500', blood: '#050005' };
+  const THEME_ALIASES = {
+    shrine: 'shrine', neuro: 'shrine', touhou: 'shrine', wired: 'shrine',
+    steins: 'steins', 'steins;gate': 'steins', steinsgate: 'steins', sgate: 'steins', worldline: 'steins',
+    summer: 'summer', lato: 'summer', letni: 'summer',
+    lain: 'lain', matrix: 'matrix', sys: 'matrix',
+    blood: 'blood', '0x00': 'blood'
+  };
+  const THEME_COLORS = { shrine: '#05080c', steins: '#04070f', summer: '#f6ead8', lain: '#020000', matrix: '#000500', blood: '#050005' };
   const COMMANDS = ['help', 'projects', 'about', 'clear', 'status', 'theme'];
 
   // Awaryjny indeks węzłów, gdy GitHub API jest niedostępne (np. limit 60 req/h).
@@ -47,11 +53,13 @@
   document.addEventListener('DOMContentLoaded', () => {
     const el = {
       terminal: document.getElementById('terminal'),
+      terminalLabel: document.getElementById('terminalLabel'),
       terminalOutput: document.getElementById('terminalOutput'),
       repoPath: document.getElementById('repoPath'),
       apiBtn: document.getElementById('apiBtn'),
       projects: document.getElementById('projectsContainer'),
       clock: document.getElementById('wiredClock'),
+      railClock: document.getElementById('railClock'),
       playBtn: document.getElementById('playMusicBtn'),
       status: document.querySelector('.audio-status'),
       volume: document.getElementById('volumeControl'),
@@ -59,10 +67,30 @@
       canvas: document.getElementById('audioVisualizer'),
       playerHost: document.getElementById('player'),
       audio: document.getElementById('bgMusic'),
+      divergence: document.querySelector('.sg-meter-value'),
+      nixieTimes: document.querySelectorAll('.nixie-time'),
+      spellTag: document.querySelector('.spell-tag'),
+      siteTitle: document.getElementById('siteTitle'),
+      subMantra: document.querySelector('.sub-mantra'),
+      coverNote: document.querySelector('.cover-note'),
       themeButtons: document.querySelectorAll('.theme-switcher button')
     };
 
     if (!el.terminalOutput) return;
+
+    const coverOriginal = {
+      spellTag: el.spellTag && el.spellTag.textContent,
+      siteTitle: el.siteTitle && el.siteTitle.textContent,
+      subMantra: el.subMantra && el.subMantra.textContent,
+      coverNote: el.coverNote && el.coverNote.textContent
+    };
+
+    const coverSteins = {
+      spellTag: 'D-MAIL 01 · PHONE MICROWAVE',
+      siteTitle: 'PHONE MICROWAVE',
+      subMantra: 'Wyślij D-MAIL. Zmień linię świata.',
+      coverNote: 'LAB OKABE // 1.048596 · EL PSY KONGROO'
+    };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = el.canvas && el.canvas.getContext ? el.canvas.getContext('2d') : null;
@@ -106,26 +134,45 @@
     }
 
     function setTheme(theme, announce = true) {
-      const next = resolveTheme(theme) || 'lain';
+      const next = resolveTheme(theme) || 'shrine';
       document.body.dataset.theme = next;
-      store.set('cyberTheme', next);
+      store.set('cyberThemeV2', next);
       el.themeButtons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.theme === next));
       });
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', THEME_COLORS[next]);
-      if (announce) displayTerminalMessage(`> PROTOCOL LAYER CHANGED TO ${next.toUpperCase()}`);
+      if (el.terminalLabel) {
+        el.terminalLabel.textContent = next === 'steins'
+          ? '// DIVERGENCE TERMINAL :: WORLD LINE 1.048596'
+          : '// ARCHIWUM :: wpisz PROJECTS, ABOUT lub HELP';
+      }
+      if (el.divergence && next !== 'steins') {
+        el.divergence.textContent = '1.048596';
+        el.divergence.classList.remove('is-shifting');
+      }
+      Object.keys(coverSteins).forEach((key) => {
+        const node = el[key];
+        if (!node) return;
+        node.textContent = next === 'steins' ? coverSteins[key] : coverOriginal[key];
+        if (key === 'siteTitle') node.setAttribute('data-text', node.textContent);
+      });
+      if (announce) {
+        displayTerminalMessage(next === 'steins'
+          ? '> WORLD LINE: 1.048596 // EL PSY KONGROO'
+          : `> KLIMAT: ${next.toUpperCase()}`);
+      }
     }
 
     function showHelp() {
       [
-        '> AVAILABLE PROTOCOL COMMANDS:',
-        '> HELP / ? - SHOW THIS MESSAGE',
-        '> PROJECTS - MOUNT PROJECTS FROM GITHUB',
-        '> ABOUT - DISPLAY EGO_RECORD',
-        '> STATUS - AUDIO SOURCE AND THEME',
-        '> THEME <LAIN|SYS|BLOOD> - SWITCH PROTOCOL',
-        '> CLEAR - PURGE TERMINAL BUFFER'
+        '> DOSTĘPNE KOMENDY:',
+        '> HELP / ? - POKAŻ TĘ WIADOMOŚĆ',
+        '> PROJECTS - POBIERZ PROJEKTY Z GITHUB',
+        '> ABOUT - INFO O MNIE',
+        '> STATUS - ŹRÓDŁO DŹWIĘKU I MOTYW',
+        '> THEME <SHRINE|STEINS|LATO|LAIN|SYS|BLOOD> - ZMIANA KLIMATU',
+        '> CLEAR - WYCZYŚĆ TERMINAL'
       ].forEach(displayTerminalMessage);
     }
 
@@ -138,20 +185,20 @@
         el.terminalOutput.replaceChildren();
         el.projects.hidden = true;
       } else if (command === 'about') {
-        displayTerminalMessage('> DARIN_0V0: FULL-STACK DEVELOPER');
-        displayTerminalMessage('> CONNECTED TO THE WIRED // PROTOCOL_7');
+        displayTerminalMessage('> DARIN0V0: FULL-STACK DEVELOPER');
+        displayTerminalMessage('> SPOKOJNY WĘZEŁ // AMBIENT W TLE');
         displayTerminalMessage(`> GITHUB: github.com/${GITHUB_USER}`);
         displayTerminalMessage('> EMAIL: dawidmurias907@gmail.com');
       } else if (command === 'status') {
-        displayTerminalMessage(`> AUDIO: ${activeSource.toUpperCase()} / ${isPlaying ? 'PLAYING' : 'IDLE'}`);
-        displayTerminalMessage(`> THEME: ${document.body.dataset.theme.toUpperCase()} // VOLUME: ${baseVolume}%`);
+        displayTerminalMessage(`> AUDIO: ${activeSource.toUpperCase()} / ${isPlaying ? 'GRA' : 'GOTOWY'}`);
+        displayTerminalMessage(`> MOTYW: ${document.body.dataset.theme.toUpperCase()} // GŁOŚNOŚĆ: ${baseVolume}%`);
       } else if (command.startsWith('theme ')) {
         const requested = command.slice(6).trim();
         if (resolveTheme(requested)) setTheme(requested);
-        else displayTerminalMessage(`> UNKNOWN THEME: ${requested.toUpperCase() || 'EMPTY'}`);
+        else displayTerminalMessage(`> NIEZNANY MOTYW: ${requested.toUpperCase() || 'BRAK'}`);
       } else {
-        displayTerminalMessage(`> UNKNOWN COMMAND: ${command.toUpperCase()}`);
-        displayTerminalMessage("> TYPE 'HELP' FOR AVAILABLE COMMANDS");
+        displayTerminalMessage(`> NIEZNANA KOMENDA: ${command.toUpperCase()}`);
+        displayTerminalMessage("> WPISZ 'HELP', ABY ZOBACZYĆ KOMENDY");
       }
     }
 
@@ -161,7 +208,7 @@
       if (forcedCommand === null) el.repoPath.value = '';
 
       if (!command) {
-        displayTerminalMessage('> ERROR: NO COMMAND PROVIDED');
+        displayTerminalMessage('> BŁĄD: BRAK KOMENDY');
         return;
       }
 
@@ -170,7 +217,7 @@
         historyIndex = history.length;
       }
 
-      displayTerminalMessage(`> EXECUTING: ${command.toUpperCase()}`);
+      displayTerminalMessage(`> WYKONUJĘ: ${command.toUpperCase()}`);
       window.setTimeout(() => runCommand(command), 200);
     }
 
@@ -205,12 +252,12 @@
     async function fetchProjects() {
       const cached = readProjectCache();
       if (cached && cached.length) {
-        displayTerminalMessage('> USING CACHED NODE INDEX');
+        displayTerminalMessage('> UŻYWAM ZAPISANEGO INDEKSU WĘZŁÓW');
         return cached;
       }
 
       setLoading(true);
-      displayTerminalMessage('> CONNECTING TO GITHUB REPOSITORY NODES...');
+      displayTerminalMessage('> ŁĄCZĘ Z WĘZŁAMI REPOZYTORIUM GITHUB...');
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 8000);
 
@@ -226,8 +273,8 @@
         store.set('cyberProjects', JSON.stringify({ at: Date.now(), names }));
         return names;
       } catch (error) {
-        displayTerminalMessage(`> GITHUB INDEX UNAVAILABLE: ${error.message}`);
-        displayTerminalMessage('> MOUNTING LOCAL NODE INDEX');
+        displayTerminalMessage(`> INDEKS GITHUB NIEDOSTĘPNY: ${error.message}`);
+        displayTerminalMessage('> UŻYWAM LOKALNEGO INDEKSU WĘZŁÓW');
         return normalizeProjects(FALLBACK_PROJECTS);
       } finally {
         window.clearTimeout(timer);
@@ -239,7 +286,7 @@
       el.projects.replaceChildren();
 
       if (!projects.length) {
-        displayTerminalMessage('> NO MEMORY DUMPS FOUND');
+        displayTerminalMessage('> NIE ZNALEZIONO PROJEKTÓW');
         return;
       }
 
@@ -274,7 +321,7 @@
       });
 
       el.projects.hidden = false;
-      displayTerminalMessage(`> MOUNTED ${projects.length} PROJECT NODES`);
+      displayTerminalMessage(`> ZAŁADOWANO ${projects.length} PROJEKTÓW`);
     }
 
     async function showProjects() {
@@ -307,7 +354,7 @@
 
     function updatePlayButton() {
       if (!el.playBtn) return;
-      el.playBtn.textContent = isPlaying ? 'PAUSE_AMBIENT' : 'TOGGLE_AMBIENT';
+      el.playBtn.textContent = isPlaying ? 'WSTRZYMAJ MUZYKĘ' : 'WŁĄCZ MUZYKĘ';
       el.playBtn.setAttribute('aria-pressed', String(isPlaying));
     }
 
@@ -337,10 +384,10 @@
         applyVolume();
         if (activeSource === 'local' && el.audio) {
           if (el.audio.paused) playLocalTrack();
-          else setStatus('PLAYING [LOCAL]');
+          else setStatus('GRA · LOCAL');
         } else if (activeSource === 'youtube' && player && typeof player.playVideo === 'function') {
           try { player.playVideo(); } catch (_) { /* player jeszcze się nie uruchomił */ }
-          setStatus('PLAYING');
+          setStatus('GRA');
         }
         displayTerminalMessage(wasWaiting
           ? '> DŹWIĘK AMBIENTU WŁĄCZONY'
@@ -369,9 +416,10 @@
       const style = getComputedStyle(document.body);
       const bright = style.getPropertyValue('--secondary').trim() || '#ff2a2a';
       const dim = style.getPropertyValue('--dim').trim() || '#4d0000';
+      const surface = style.getPropertyValue('--surface-2').trim() || '#000';
 
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = surface;
       ctx.fillRect(0, 0, width, height);
 
       const bars = 18;
@@ -442,7 +490,7 @@
 
     async function playLocalTrack() {
       if (!el.audio) {
-        setStatus('NO AUDIO');
+        setStatus('BRAK DŹWIĘKU');
         return;
       }
       try {
@@ -458,12 +506,12 @@
           el.audio.muted = true;
           await el.audio.play();
           waitingForGesture = true;
-          setStatus('PLAYING [MUTED]', '> AUTOPLAY WYCISZONY // PIERWSZA INTERAKCJA WŁĄCZY DŹWIĘK');
+          setStatus('WYCISZONE', '> AUTOPLAY WYCISZONY // PIERWSZA INTERAKCJA WŁĄCZY DŹWIĘK');
           armGestureUnlock();
         } catch (_) {
           el.audio.muted = false;
           waitingForGesture = false;
-          setStatus('CLICK TO PLAY');
+          setStatus('KLIKNIJ, BY GRAĆ');
           updatePlayButton();
           armGestureUnlock();
           displayTerminalMessage('> AUTOPLAY ZABLOKOWANY // PIERWSZA INTERAKCJA WŁĄCZY MUZYKĘ');
@@ -487,7 +535,7 @@
       applyVolume();
       updatePlayButton();
       stopVisualizer();
-      setStatus('LOCAL', `> AUDIO FALLBACK ACTIVE: ${reason}`);
+      setStatus('LOCAL', `> ZAMIENNIK LOKALNY AKTYWNY: ${reason}`);
       playLocalTrack();
     }
 
@@ -515,7 +563,7 @@
             onError: () => switchToLocal('YT_STREAM_ERROR')
           }
         });
-        setStatus('LOADING', '> INITIALIZING WIRED AUDIO STREAM...');
+        setStatus('ŁADOWANIE', '> WŁĄCZAM LETNI AMBIENT...');
       } catch (_) {
         switchToLocal('YT_INIT_FAILED');
       }
@@ -528,11 +576,11 @@
         const iframe = player && player.getIframe && player.getIframe();
         if (iframe) iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
       } catch (_) { /* starszy iframe API */ }
-      setStatus('AUTOPLAY', '> LAYER_00 AUDIO STREAM READY // PRÓBUJĘ AUTOPLAY');
+      setStatus('AUTO', '> AMBIENT GOTOWY // PRÓBUJĘ AUTOODTWARZANIE');
       try {
         event.target.playVideo();
       } catch (_) {
-        displayTerminalMessage('> YT AUTOPLAY BLOCKED // Czekam na local fallback');
+        displayTerminalMessage('> AUTOODTWARZANIE ZABLOKOWANE // ZAMIENNIK LOKALNY');
       }
       window.clearTimeout(autoplayTimer);
       autoplayTimer = window.setTimeout(() => {
@@ -549,24 +597,24 @@
         waitingForGesture = false;
         disarmGestureUnlock();
         isPlaying = true;
-        setStatus('PLAYING');
+        setStatus('GRA');
         updatePlayButton();
         startVisualizer();
-        displayTerminalMessage('> AMBIENT SOUNDS ENABLED');
+        displayTerminalMessage('> AMBIENT GRA W TLE');
       } else if (event.data === YT_STATE.PAUSED) {
         isPlaying = false;
-        setStatus('PAUSED');
+        setStatus('PAUZA');
         updatePlayButton();
         stopVisualizer();
-        displayTerminalMessage('> AMBIENT SOUNDS DISABLED');
+        displayTerminalMessage('> AMBIENT WSTRZYMANY');
       } else if (event.data === YT_STATE.ENDED) {
         try { player.playVideo(); } catch (_) { /* koniec strumienia */ }
       } else if (event.data === YT_STATE.BUFFERING) {
-        setStatus('BUFFERING');
+        setStatus('BUFOROWANIE');
         startVisualizer();
       } else if (event.data === YT_STATE.UNSTARTED) {
         isPlaying = false;
-        setStatus(userTookControl ? 'PAUSED' : 'AUTOPLAY');
+        setStatus(userTookControl ? 'PAUZA' : 'AUTO');
         updatePlayButton();
         stopVisualizer();
       }
@@ -600,14 +648,14 @@
         if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(() => {});
         if (el.audio) el.audio.muted = false;
         applyVolume();
-        setStatus(activeSource === 'local' ? 'PLAYING [LOCAL]' : 'PLAYING');
+        setStatus(activeSource === 'local' ? 'GRA · LOCAL' : 'GRA');
         updatePlayButton();
         displayTerminalMessage('> DŹWIĘK AMBIENTU WŁĄCZONY');
         return;
       }
       if (activeSource === 'youtube') {
         if (!player || typeof player.getPlayerState !== 'function') {
-          displayTerminalMessage('> ERROR: PLAYER NOT READY');
+          displayTerminalMessage('> BŁĄD: ODTWARZACZ NIE GOTOWY');
           return;
         }
         const state = player.getPlayerState();
@@ -631,21 +679,21 @@
     if (el.audio) {
       el.audio.addEventListener('play', () => {
         isPlaying = true;
-        setStatus('PLAYING [LOCAL]');
+        setStatus('GRA · LOCAL');
         updatePlayButton();
         startVisualizer();
       });
       el.audio.addEventListener('pause', () => {
         isPlaying = false;
-        setStatus('PAUSED [LOCAL]');
+        setStatus('PAUZA · LOCAL');
         updatePlayButton();
         stopVisualizer();
       });
       el.audio.addEventListener('error', () => {
         isPlaying = false;
-        setStatus('AUDIO ERROR');
+        setStatus('BŁĄD AUDIO');
         stopVisualizer();
-        displayTerminalMessage('> ERROR: LOCAL AUDIO FILE UNAVAILABLE');
+        displayTerminalMessage('> BŁĄD: PLIK AUDIO NIEDOSTĘPNY');
       });
     }
 
@@ -661,7 +709,7 @@
     document.addEventListener('visibilitychange', () => {
       pageHidden = document.hidden;
       applyVolume();
-      if (isPlaying) setStatus(pageHidden ? 'BACKGROUND' : activeSource === 'local' ? 'PLAYING [LOCAL]' : 'PLAYING');
+      if (isPlaying) setStatus(pageHidden ? 'TŁO' : activeSource === 'local' ? 'GRA · LOCAL' : 'GRA');
     });
 
     if (el.apiBtn) el.apiBtn.addEventListener('click', () => executeCommand());
@@ -715,12 +763,52 @@
 
     if (el.clock) {
       const tick = () => {
-        el.clock.textContent = new Date().toLocaleTimeString('pl-PL', {
+        const time = new Date().toLocaleTimeString('pl-PL', {
           hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        });
+        el.clock.textContent = time;
+        if (el.railClock) el.railClock.textContent = time;
+        el.nixieTimes.forEach((node) => {
+          const tubes = Array.from(time, (char) => {
+            const tube = document.createElement('span');
+            if (char === ':') {
+              tube.className = 'sep';
+              tube.textContent = ':';
+              tube.append(document.createElement('i'), document.createElement('i'));
+              return tube;
+            }
+            tube.className = 'tube';
+            const mesh = document.createElement('span');
+            mesh.className = 'mesh';
+            const ghost = document.createElement('span');
+            ghost.className = 'ghost';
+            const digit = document.createElement('span');
+            digit.className = 'digit';
+            digit.textContent = char;
+            const base = document.createElement('span');
+            base.className = 'base';
+            tube.append(mesh, ghost, digit, base);
+            return tube;
+          });
+          node.replaceChildren(...tubes);
         });
       };
       tick();
       window.setInterval(tick, 1000);
+    }
+
+    if (el.divergence && !reduceMotion) {
+      const worldLines = ['1.048596', '0.571022', '1.048596', '1.382413', '1.048596', '1.048597'];
+      let worldLineIndex = 0;
+      let shiftTimer = 0;
+      window.setInterval(() => {
+        if (document.body.dataset.theme !== 'steins') return;
+        worldLineIndex = (worldLineIndex + 1) % worldLines.length;
+        el.divergence.textContent = worldLines[worldLineIndex];
+        el.divergence.classList.add('is-shifting');
+        window.clearTimeout(shiftTimer);
+        shiftTimer = window.setTimeout(() => el.divergence.classList.remove('is-shifting'), 700);
+      }, 6500);
     }
 
     window.__AUDIO_DEBUG__ = () => ({
@@ -736,10 +824,13 @@
       } : null
     });
 
-    setTheme(resolveTheme(store.get('cyberTheme')) || 'lain', false);
-    displayTerminalMessage('> LAYER_00 INITIALIZED');
-    displayTerminalMessage('> PRESENT DAY, PRESENT TIME');
-    displayTerminalMessage("> TYPE 'HELP' OR CLICK A NODE ABOVE");
+    setTheme(resolveTheme(store.get('cyberThemeV2')) || 'shrine', false);
+    displayTerminalMessage(document.body.dataset.theme === 'steins'
+      ? '> WORLD LINE GOTOWY // STEINS;GATE'
+      : '> NEURO SHRINE GOTOWY // TOUHOU × LAIN');
+    displayTerminalMessage('> AMBIENT W TLE // FOREST306 — FLOWERS');
+    displayTerminalMessage("> WPISZ 'HELP' LUB KLIKNIJ WĘZEŁ POWYŻEJ");
+    armGestureUnlock();
     sizeCanvas();
     loadYouTube();
     showProjects();
