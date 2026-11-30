@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-label="Phone Microwave — telemetry device">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8e6dc"/>
+      <stop offset="0.08" stop-color="#c9c9be"/>
+      <stop offset="0.5" stop-color="#9da19c"/>
+      <stop offset="0.92" stop-color="#6d7472"/>
+      <stop offset="1" stop-color="#4a5150"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9beb8"/>
+      <stop offset="0.5" stop-color="#7c8581"/>
+      <stop offset="1" stop-color="#4d5553"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#0b1718"/>
+      <stop offset="0.55" stop-color="#050d10"/>
+      <stop offset="1" stop-color="#020608"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#989f99"/>
+      <stop offset="0.12" stop-color="#727b76"/>
+      <stop offset="1" stop-color="#343c3b"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe2dc"/>
+      <stop offset="0.5" stop-color="#a8afaa"/>
+      <stop offset="1" stop-color="#5f6865"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0.35" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#ffb0a0"/>
+      <stop offset="0.45" stop-color="#d83232"/>
+      <stop offset="1" stop-color="#5b0e0e"/>
+    </radialGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a6e60"/>
+      <stop offset="0.3" stop-color="#2d3b34"/>
+      <stop offset="0.7" stop-color="#1b2621"/>
+      <stop offset="1" stop-color="#0d1411"/>
+    </linearGradient>
+    <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0H14M0 0V14" fill="none" stroke="#6fd8c4" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="8" width="788" height="364" rx="24" fill="#05080a" opacity="0.65" filter="url(#soft)"/>
+  <rect x="4" y="6" width="792" height="364" rx="22" fill="url(#body)" stroke="#171d1e" stroke-width="4"/>
+  <rect x="12" y="14" width="776" height="348" rx="17" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="14" y="344" width="772" height="14" rx="6" fill="#0b0f10" opacity="0.35"/>
+
+  <g fill="#b7beb6" stroke="#2b3231" stroke-width="2">
+    <circle cx="24" cy="26" r="6"/><circle cx="776" cy="26" r="6"/>
+    <circle cx="24" cy="352" r="6"/><circle cx="776" cy="352" r="6"/>
+  </g>
+  <g stroke="#4a5150" stroke-width="2">
+    <path d="M21 23l6 6M27 23l-6 6M773 23l6 6M779 23l-6 6"/>
+    <path d="M21 349l6 6M27 349l-6 6M773 349l6 6M779 349l-6 6"/>
+  </g>
+
+  <rect x="522" y="18" width="248" height="12" rx="5" fill="#101716" opacity="0.5"/>
+  <g fill="#c9d0c7" opacity="0.5">
+    <rect x="530" y="21" width="5" height="6" rx="2"/><rect x="539" y="21" width="5" height="6" rx="2"/>
+    <rect x="548" y="21" width="5" height="6" rx="2"/><rect x="557" y="21" width="5" height="6" rx="2"/>
+  </g>
+
+  <rect x="24" y="30" width="474" height="316" rx="14" fill="url(#bezel)" stroke="#1c2323" stroke-width="4"/>
+  <rect x="30" y="36" width="462" height="304" rx="10" fill="none" stroke="#e8ebe4" stroke-opacity="0.32" stroke-width="2"/>
+  <rect x="46" y="50" width="430" height="264" rx="8" fill="url(#glass)" stroke="#070c0e" stroke-width="5"/>
+  <rect x="46" y="50" width="430" height="264" rx="8" fill="url(#mesh)"/>
+  <ellipse cx="250" cy="182" rx="190" ry="110" fill="#127f74" opacity="0.09" filter="url(#soft)"/>
+  <path d="M60 58h150L88 306H52z" fill="#d8ffff" opacity="0.045"/>
+  <path d="M250 50h118L166 314h-72z" fill="#d8ffff" opacity="0.035"/>
+  <rect x="46" y="50" width="430" height="264" rx="8" fill="none" stroke="#8fe4d0" stroke-opacity="0.18" stroke-width="2"/>
+
+  <rect x="492" y="66" width="16" height="232" rx="8" fill="#b6bcb4" stroke="#2b3231" stroke-width="2"/>
+  <rect x="496" y="72" width="5" height="220" rx="2" fill="#ffffff" opacity="0.35"/>
+  <circle cx="500" cy="90" r="4" fill="#69736f"/><circle cx="500" cy="274" r="4" fill="#69736f"/>
+
+  <text x="48" y="333" fill="#d9ded6" fill-opacity="0.62" font-family="monospace" font-size="12" letter-spacing="2">PHONE MICROWAVE</text>
+  <text x="285" y="333" fill="#a9b3ad" fill-opacity="0.45" font-family="monospace" font-size="10" letter-spacing="1">NAME SUBJECT TO CHANGE</text>
+
+  <rect x="518" y="30" width="254" height="316" rx="12" fill="url(#panel)" stroke="#1b2221" stroke-width="4"/>
+  <rect x="524" y="36" width="242" height="304" rx="8" fill="none" stroke="#e6eae2" stroke-opacity="0.22" stroke-width="2"/>
+
+  <rect x="538" y="48" width="212" height="62" rx="6" fill="#0b100e" stroke="#1b2420" stroke-width="3"/>
+  <rect x="544" y="54" width="200" height="50" rx="4" fill="#03100a"/>
+  <text x="552" y="86" fill="#5dff9c" fill-opacity="0.55" font-family="monospace" font-size="18" letter-spacing="3">D-MAIL 00</text>
+  <circle cx="740" cy="79" r="3" fill="#63ff9c" opacity="0.5"/>
+
+  <g>
+    <rect x="540" y="128" width="208" height="128" rx="8" fill="#0d1413" opacity="0.55"/>
+    <g fill="url(#key)" stroke="#343c39" stroke-width="1.5">
+      <rect x="548" y="136" width="44" height="32" rx="5"/><rect x="602" y="136" width="44" height="32" rx="5"/><rect x="656" y="136" width="44" height="32" rx="5"/>
+      <rect x="548" y="176" width="44" height="32" rx="5"/><rect x="602" y="176" width="44" height="32" rx="5"/><rect x="656" y="176" width="44" height="32" rx="5"/>
+      <rect x="548" y="216" width="44" height="32" rx="5"/><rect x="602" y="216" width="44" height="32" rx="5"/><rect x="656" y="216" width="44" height="32" rx="5"/>
+    </g>
+    <g fill="#ffffff" opacity="0.2">
+      <rect x="551" y="139" width="38" height="4" rx="2"/><rect x="605" y="139" width="38" height="4" rx="2"/><rect x="659" y="139" width="38" height="4" rx="2"/>
+      <rect x="551" y="179" width="38" height="4" rx="2"/><rect x="605" y="179" width="38" height="4" rx="2"/><rect x="659" y="179" width="38" height="4" rx="2"/>
+      <rect x="551" y="219" width="38" height="4" rx="2"/><rect x="605" y="219" width="38" height="4" rx="2"/><rect x="659" y="219" width="38" height="4" rx="2"/>
+    </g>
+  </g>
+
+  <circle cx="644" cy="292" r="26" fill="#1a0b0b" opacity="0.85"/>
+  <circle cx="644" cy="292" r="21" fill="url(#red)" stroke="#741919" stroke-width="2"/>
+  <circle cx="638" cy="285" r="5" fill="#ffffff" opacity="0.35"/>
+  <text x="678" y="297" fill="#d9ded6" fill-opacity="0.55" font-family="monospace" font-size="11" letter-spacing="2">SEND</text>
+
+  <g transform="translate(748 190) rotate(-9)">
+    <rect x="-16" y="-78" width="32" height="156" rx="15" fill="url(#phone)" stroke="#0a100d" stroke-width="3"/>
+    <rect x="-11" y="-70" width="8" height="140" rx="4" fill="#a7c2ae" opacity="0.18"/>
+    <rect x="-13" y="-70" width="26" height="18" rx="8" fill="#0a100d"/>
+    <rect x="-13" y="52" width="26" height="18" rx="8" fill="#0a100d"/>
+    <g fill="#6f8a7a" opacity="0.45">
+      <circle cx="0" cy="-61" r="4"/><circle cx="0" cy="-54" r="4"/><circle cx="0" cy="-47" r="4"/>
+      <circle cx="0" cy="58" r="4"/><circle cx="0" cy="65" r="4"/><circle cx="0" cy="72" r="4"/>
+    </g>
+    <rect x="-8" y="-22" width="16" height="44" rx="6" fill="#060a08" opacity="0.7"/>
+  </g>
+  <path d="M748 258 q-18 30 -42 18 q-20 -10 -34 8" fill="none" stroke="#101816" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</svg>
