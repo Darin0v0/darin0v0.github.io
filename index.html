@@ -4,72 +4,163 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#020000">
-  <meta name="description" content="LAYER:00 // archiwum projektów i terminal Darin0v0. Połącz się z węzłem, odtwórz ambient i przejrzyj projekty.">
-  <meta property="og:title" content="L A Y E R : 0 0 // D A R I N 0 V 0">
-  <meta property="og:description" content="Archiwum projektów, terminal i ambientowy sygnał z węzła DARIN0V0.">
+  <meta name="theme-color" content="#05080c">
+  <meta name="description" content="DARIN0V0 // neuro-shrine: Touhou spotyka Wired. Spokojne archiwum projektów z ambientem Forest306 — Flowers.">
+  <meta property="og:title" content="DARIN0V0 // NEURO SHRINE">
+  <meta property="og:description" content="Touhou × Lain. Archiwum projektów, terminal i letni ambient w tle.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23020000'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='42' fill='%23d10000' text-anchor='middle'%3E0%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305080c'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23ff5d8f'/%3E%3Cpath d='M10 16h44M18 24h28M22 24v26M42 24v26' stroke='%237dffb2' stroke-width='4' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <title>L A Y E R : 0 0 // D A R I N 0 V 0</title>
+  <title>DARIN0V0 // NEURO SHRINE</title>
   <script src="script.js" defer></script>
 </head>
-<body data-theme="lain">
+<body data-theme="shrine">
   <div class="crt-scanlines" aria-hidden="true"></div>
   <div class="crt-vignette" aria-hidden="true"></div>
 
   <div id="player" aria-hidden="true" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></div>
   <audio id="bgMusic" src="back.mp3" loop preload="auto"></audio>
 
-  <div class="bg-whisper whisper-1" aria-hidden="true">現実はどこにあるのか</div>
-  <div class="bg-whisper whisper-2" aria-hidden="true">0x4C 0x41 0x49 0x4E // PROTOCOL_7</div>
-  <div class="bg-whisper whisper-3" aria-hidden="true">CLOSE THE WORLD, OPEN THE NEXT</div>
+  <div class="bg-whisper whisper-1" aria-hidden="true">WIRED SHRINE // 電脳</div>
+  <div class="bg-whisper whisper-2" aria-hidden="true">present day, present time</div>
+  <div class="bg-whisper whisper-3" aria-hidden="true">zostaw to w tle</div>
+
+  <div class="ambient-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="page-stage">
+    <aside class="side-rail rail-left" aria-hidden="true">
+      <div class="rail-title">TOUHOU <span>// side A</span></div>
+      <figure class="rail-art">
+        <img src="assets/touhou-side.svg" alt="Ilustracja w klimacie Touhou: torii, danmaku i płatki">
+        <figcaption>SHRINE // SIDE A</figcaption>
+      </figure>
+      <div class="rail-card spell">
+        <span class="rail-icon">✦</span>
+        <div><strong>SPELL CARD</strong><small>01 · FLOWERS</small></div>
+        <span class="rail-bars"><i></i><i></i><i></i></span>
+      </div>
+      <div class="rail-card">
+        <span class="rail-icon">❀</span>
+        <div><strong>DANMAKU</strong><small>× 306 petals</small></div>
+        <span class="dot-lane"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="rail-card">
+        <span class="rail-icon">◆</span>
+        <div><strong>SHRINE NODE</strong><small>ONLINE · 21°C</small></div>
+      </div>
+      <div class="rail-card ghost">
+        <span class="rail-icon">▽</span>
+        <div><strong>SCENE 03</strong><small>forest / wired</small></div>
+      </div>
+      <div class="rail-foot">✧ ✧ ✧</div>
+    </aside>
 
   <main class="wired-altar">
     <header class="wired-top">
       <div class="node-id">
-        <span class="rec-dot" aria-hidden="true">●</span> NODE::<strong>DARIN0V0</strong> <span class="jp-tag">[神はここにいる]</span>
+        <span class="rec-dot" aria-hidden="true">●</span> DARIN0V0 <span class="jp-tag">// neuro-shrine</span>
       </div>
       <div class="theme-switcher" role="group" aria-label="Motyw strony">
-        <button type="button" data-theme="lain" aria-pressed="true" title="Wired / Fauux">[LAIN]</button>
+        <button type="button" data-theme="shrine" aria-pressed="true" title="Touhou × Wired">[SHRINE]</button>
+        <button type="button" data-theme="steins" aria-pressed="false" title="Steins;Gate — world line">[STEINS;GATE]</button>
+        <button type="button" data-theme="summer" aria-pressed="false" title="Spokojne lato">[LATO]</button>
+        <button type="button" data-theme="lain" aria-pressed="false" title="Wired / Fauux">[LAIN]</button>
         <button type="button" data-theme="matrix" aria-pressed="false" title="Phosphor">[SYS]</button>
         <button type="button" data-theme="blood" aria-pressed="false" title="Crimson">[0x00]</button>
       </div>
     </header>
 
     <section class="central-shrine" aria-labelledby="siteTitle">
-      <div class="sigil-box">
-        <div id="siteTitle" class="glitch-header">D A R I N 0 V 0</div>
-        <div class="sub-mantra">"If you aren't remembered, then you never existed."</div>
+      <div class="sigil-box shrine-cover">
+        <span class="cover-sun" aria-hidden="true"></span>
+        <span class="cover-cloud cloud-a" aria-hidden="true"></span>
+        <span class="cover-cloud cloud-b" aria-hidden="true"></span>
+        <span class="cover-sea" aria-hidden="true"></span>
+        <span class="scan-beam" aria-hidden="true"></span>
+        <span class="circuit-ring" aria-hidden="true"></span>
+        <svg class="worldline-graph" viewBox="0 0 260 180" aria-hidden="true" focusable="false">
+          <path d="M10 150 C70 140 90 90 150 90 S230 40 250 20" />
+          <path d="M10 150 C80 150 110 120 160 126 S220 150 250 140" />
+          <path d="M10 150 C60 120 80 60 150 50 S220 70 250 90" />
+          <circle cx="150" cy="90" r="4" />
+          <circle cx="250" cy="20" r="3" />
+          <circle cx="250" cy="140" r="3" />
+        </svg>
+        <svg class="torii" viewBox="0 0 220 190" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-linecap="square">
+            <path d="M14 38 H206" stroke-width="9" />
+            <path d="M36 66 H184" stroke-width="5" />
+            <path d="M58 66 V172 M162 66 V172" stroke-width="8" />
+            <path d="M44 172 H94 M126 172 H176" stroke-width="6" />
+            <path d="M110 66 V172" stroke-width="2" opacity="0.45" />
+          </g>
+        </svg>
+        <span class="danmaku d1" aria-hidden="true"></span>
+        <span class="danmaku d2" aria-hidden="true"></span>
+        <span class="danmaku d3" aria-hidden="true"></span>
+        <span class="danmaku d4" aria-hidden="true"></span>
+        <span class="danmaku d5" aria-hidden="true"></span>
+        <span class="danmaku d6" aria-hidden="true"></span>
+        <span class="petal p1" aria-hidden="true"></span>
+        <span class="petal p2" aria-hidden="true"></span>
+        <span class="petal p3" aria-hidden="true"></span>
+        <span class="petal p4" aria-hidden="true"></span>
+        <div class="shrine-stamp" aria-hidden="true">NEURO // 00</div>
+        <div class="sg-stamp" aria-hidden="true">WORLD LINE // 1.048596</div>
+        <div class="microwave-frame" aria-hidden="true">
+          <div class="mw-body">
+            <img class="mw-art" src="assets/phone-microwave.svg" alt="">
+            <span class="mw-panel">
+              <span class="nixie-clock">
+                <span class="nixie-time">00:00:00</span>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="cover-content">
+          <div class="spell-tag">SPELL CARD 01 · FOREST306</div>
+          <h1 id="siteTitle" class="glitch-header" data-text="DARIN0V0">DARIN0V0</h1>
+          <div class="sub-mantra">Flowers — spokojne popołudnie w Wired</div>
+          <div class="cover-note">Present day, present time. Zostań trochę dłużej.</div>
+          <div class="sg-meter" aria-hidden="true">
+            <span class="sg-meter-label">DIVERGENCE</span>
+            <span class="sg-meter-value">1.048596</span>
+            <span class="sg-meter-sign">EL PSY KONGROO</span>
+          </div>
+        </div>
       </div>
 
       <div class="audio-shrine" role="group" aria-label="Odtwarzacz ambientu">
-        <button id="playMusicBtn" class="wired-btn" type="button" aria-pressed="false">TOGGLE_AMBIENT</button>
-        <span class="audio-status" aria-live="polite">INIT</span>
+        <button id="playMusicBtn" class="wired-btn" type="button" aria-pressed="false">WŁĄCZ MUZYKĘ</button>
+        <span class="audio-status" aria-live="polite">GOTOWY</span>
         <label class="sr-only" for="volumeControl">Głośność ambientu</label>
         <div class="vol-wrap">
           <input type="range" id="volumeControl" min="0" max="100" value="50">
           <span class="volume-value">50%</span>
         </div>
         <canvas id="audioVisualizer" width="90" height="18" aria-hidden="true"></canvas>
+        <div class="track-meta"><strong>Flowers</strong><span>Forest306</span></div>
       </div>
     </section>
 
     <nav class="wired-nodes" aria-label="Węzły terminala">
-      <a href="#terminal" class="node-trigger" data-cmd="projects">[ 01. MEMORY_DUMPS (PROJECTS) ]</a>
-      <a href="#terminal" class="node-trigger" data-cmd="about">[ 02. EGO_RECORD ]</a>
-      <a href="#terminal" class="node-trigger" data-cmd="help">[ 03. PROTOCOL_HELP ]</a>
-      <a href="https://github.com/Darin0v0" target="_blank" rel="noopener noreferrer" class="node-trigger">[ 04. EXTERNAL_NODE ]</a>
+      <a href="#terminal" class="node-trigger" data-cmd="projects">[ 01. PROJEKTY ]</a>
+      <a href="#terminal" class="node-trigger" data-cmd="about">[ 02. O MNIE ]</a>
+      <a href="#terminal" class="node-trigger" data-cmd="help">[ 03. POMOC ]</a>
+      <a href="https://github.com/Darin0v0" target="_blank" rel="noopener noreferrer" class="node-trigger">[ 04. GITHUB ]</a>
     </nav>
 
     <section id="terminal" class="wired-terminal" aria-labelledby="terminalLabel">
-      <div id="terminalLabel" class="terminal-label">// LAYER_07_INTERFACE :: TYPE 'PROJECTS' OR 'HELP'</div>
+      <div id="terminalLabel" class="terminal-label">// ARCHIWUM :: wpisz PROJECTS, ABOUT lub HELP</div>
       <div id="terminalOutput" class="terminal-screen" role="log" aria-live="polite" aria-relevant="additions"></div>
       <div class="terminal-prompt">
         <label class="sr-only" for="repoPath">Komenda terminala</label>
-        <span class="prompt-glyph" aria-hidden="true">lain@wired:~$</span>
-        <input type="text" id="repoPath" placeholder="enter command (projects / about / help / clear)..." autocomplete="off" spellcheck="false" maxlength="80">
-        <button id="apiBtn" class="wired-btn" type="button">EXECUTE_QUERY</button>
+        <span class="prompt-glyph" aria-hidden="true">darin@shrine:~$</span>
+        <input type="text" id="repoPath" placeholder="projects / about / help / theme shrine..." autocomplete="off" spellcheck="false" maxlength="80">
+        <button id="apiBtn" class="wired-btn" type="button">WYŚLIJ</button>
       </div>
     </section>
 
@@ -77,7 +168,7 @@
 
     <footer class="wired-footer">
       <div class="marquee-line" aria-hidden="true">
-        <span>+++ PRESENT DAY, PRESENT TIME +++ NO MATTER WHERE YOU GO, EVERYONE'S CONNECTED +++ 01001100 01000001 01001001 01001110 +++</span>
+        <span>+++ NEURO SHRINE // FLOWERS IN THE DANMAKU +++ PRESENT DAY, PRESENT TIME +++ WIRED, BUT SLOW +++</span>
       </div>
       <div class="footer-coords">
         <span>UID: 000-1998-0706</span>
@@ -86,5 +177,40 @@
       </div>
     </footer>
   </main>
+
+    <aside class="side-rail rail-right" aria-hidden="true">
+      <div class="rail-title">WIRED <span>// side B</span></div>
+      <figure class="rail-art">
+        <img src="assets/lain-side.svg" alt="Ilustracja w klimacie Lain: zielony terminal i połączona sylwetka">
+        <figcaption>WIRED // SIDE B</figcaption>
+      </figure>
+      <div class="rail-card">
+        <span class="rail-icon">◉</span>
+        <div><strong>NAVI</strong><small>LINK ACTIVE</small></div>
+        <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="rail-card sg-rail">
+        <span class="rail-icon">⟲</span>
+        <div><strong>WORLD LINE</strong><small>1.048596 · STEINS;GATE</small></div>
+      </div>
+      <div class="rail-card nixie-rail">
+        <span class="rail-icon">◷</span>
+        <div><strong>NIXIE CLOCK</strong><small class="nixie-time">00:00:00</small></div>
+      </div>
+      <div class="rail-card">
+        <span class="rail-icon">⌁</span>
+        <div><strong>LAYER 00</strong><small id="railClock">00:00:00</small></div>
+      </div>
+      <div class="rail-card">
+        <span class="rail-icon">≋</span>
+        <div><strong>PROTOCOL 7</strong><small>PHOSPHOR / STABLE</small></div>
+      </div>
+      <div class="rail-card ghost">
+        <span class="rail-icon">⌗</span>
+        <div><strong>WIRED SIGNAL</strong><small>present day, present time</small></div>
+      </div>
+      <div class="rail-foot">0101 · 00</div>
+    </aside>
+  </div>
 </body>
 </html>
